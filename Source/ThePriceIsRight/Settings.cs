@@ -10,9 +10,9 @@ public class Settings : ModSettings
     public bool FairPrice;
 
     public bool MoodBonus = true;
+    public float TradeBonus = 0.30f;
     private float moodBonus0 = 25;
     private float moodBonus1 = 35;
-    public float TradeBonus = 0.30f;
 
     public void DoWindowContents(Rect rect)
     {

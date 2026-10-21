@@ -2,7 +2,7 @@
 <ModSyncNinjaData>
   <ID>75c8c5eb-28bf-4d3a-a90c-ac737f696f18</ID>
   <ModName>The Price Is Right (Continued)</ModName>
-  <Version>1.6.1</Version>
+  <Version>1.7.0</Version>
   <SaveBreaking>False</SaveBreaking>
   <Host name="Github">
     <Owner>emipa606</Owner>
@@ -12,8 +12,3 @@
     <Branch>master</Branch>
   </Host>
 </ModSyncNinjaData>
-
-
-
-
-

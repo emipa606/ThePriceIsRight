@@ -7,17 +7,17 @@ namespace The_Price_Is_Right;
 
 public class ThoughtWorker_Traveling : ThoughtWorker
 {
-    protected override ThoughtState CurrentStateInternal(Pawn pawn)
+    protected override ThoughtState CurrentStateInternal(Pawn p)
     {
-        if (!PriceIsRightMod.Settings.MoodBonus || pawn.Map is { IsPlayerHome: true } ||
-            pawn.GetCaravan() is not { } caravan)
+        if (!PriceIsRightMod.Settings.MoodBonus || p.Map is { IsPlayerHome: true } ||
+            p.GetCaravan() is not { } caravan)
         {
             return ThoughtState.Inactive;
         }
 
         var caravanPawnsListForReading = caravan.PawnsListForReading;
         var bedCount = caravanPawnsListForReading.Select(countBeds).Sum();
-        var colonistCount = caravanPawnsListForReading.FindAll(p => p.IsColonist).Count;
+        var colonistCount = caravanPawnsListForReading.FindAll(caravanPawn => caravanPawn.IsColonist).Count;
         return ThoughtState.ActiveAtStage(bedCount >= colonistCount ? 1 : 0);
     }
 

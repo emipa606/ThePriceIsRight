@@ -1,55 +1,65 @@
-# GitHub Copilot Instructions for RimWorld Mod: The Price Is Right (Continued)
-
-Welcome to contributing to **The Price Is Right (Continued)**, a RimWorld mod that enhances the caravan trading experience. This document provides detailed guidance to leverage GitHub Copilot efficiently when contributing to or extending this mod.
+# GitHub Copilot Instructions for RimWorld Modding: The Price Is Right (Continued)
 
 ## Mod Overview and Purpose
 
-**The Price Is Right (Continued)** rejuvenates Uuugggg's original mod and modifies the trading mechanics within RimWorld. It aims to adjust trade prices for caravans to be more favorable, offering closer to market value, rather than a minimal flat 2% caravan bonus. While enhancing trade efficiency, the mod retains the influence of game difficulty and colonist skills on trading outcomes. Additionally, the mod introduces a mood bonus for colonists on caravans, further amplified if beds are available.
+**Mod Name:** The Price Is Right (Continued)
+**Description:** "The Price Is Right" mod enhances the trading system within RimWorld by adjusting the trade price mechanics when players conduct caravans. Continuing the work of Uuugggg, this mod aims to provide a more balanced trading experience, offering players improved market prices beyond the basic caravan bonus.
 
-## Key Features and Systems
-
-1. **Enhanced Trade Pricing:** 
-   - Caravans benefit from trading bonuses that are closer to actual market prices.
-   - Intact balance by considering game difficulty and skill mechanics.
-
-2. **Colonist Mood Improvements:**
-   - Caravans provide mood bonuses.
-   - Additional benefits if caravans include beds.
+### Key Features and Systems
+- **Enhanced Trade Prices:** Implements adjustments so that caravans can trade at prices closer to the market rate, moving away from the standard 2% bonus, and making trade a more viable economic strategy.
+  
+- **Balanced Difficulty:** Maintains the challenge by ensuring that bonuses are still tempered by selling penalties. Factors like game difficulty and caravan leader skill continue to influence trade success.
+  
+- **Mood Bonuses:** Adds mood boosts for colonists while on caravan, especially when provided with beds, enhancing the gameplay experience during trading expeditions.
 
 ## Coding Patterns and Conventions
 
-- **File and Type Structure:** The source files are organized based on functionality:
-  - `Listing_StandardExtensions.cs` contains static extension methods for enhanced list handling.
-  - `DebugLog.cs` provides static logging utilities for debugging.
-  - `Settings.cs` manages mod settings and integrates with RimWorld's settings infrastructure.
-  - `The_Price_Is_Right.cs` manages mod entry points and initialization via the Verse.Mod class.
-  - `TradePriceOffset.cs` handles trade price calculations and mechanics.
-  - `TravelingMood.cs` defines moods associated with traveling.
+### General Guidelines
+- Consistently use PascalCase for method and class names, as evidenced by classes such as `PriceIsRightMod` and methods like `DoWindowContents`. 
+- Maintain clear and descriptive naming conventions for members and methods to enhance readability.
+- Group related utility methods logically, as done in `Listing_StandardExtensions.cs`.
 
-- **Naming Conventions:**
-  - Classes are named in PascalCase.
-  - Methods and properties follow PascalCase.
-  - Private fields should use camelCase, preferring underscores for instance variables.
-
-- **Documentation and Comments:** Ensure every method has XML documentation comments explaining its parameters and return values. Use inline comments for complex logic sections.
-
-## XML Integration
-
-The mod uses RimWorld's XML files for defining resources and configurations where:
-- `ThoughtDefs` for mood effects are defined to compliment `ThoughtWorker_Traveling`.
-- Ensure XML def names align with the corresponding C# class names for consistency.
+### XML Integration
+- XML files are used primarily for defining mod dependencies and injecting new definitions as seen in `About.xml` and `SampleDefInfectedThoughtDef.xml`.
+- Utilize XML for seamless integration with RimWorld’s modding architecture, especially for thought definitions and translations.
 
 ## Harmony Patching
 
-Use Harmony patches for altering core game methods without direct modification:
-- Create `HarmonyPatch` attributes above classes or methods to define which parts of the game code to patch.
-- Aim for postfix or prefix patches to avoid unexpected behavior or conflicts.
-- Ensure patches are applied and removed with the mod's lifecycle methods.
+### Purpose of Harmony
+- The mod relies on Harmony to patch and alter gameplay mechanics in a non-invasive manner. This allows you to maintain compatibility with other mods and future game updates.
+- Example: `Settlement_TraderTracker_TradePriceImprovementOffsetForPlayer` employs a postfix patch to modify the default trade price calculations.
+
+### Best Practices
+- Ensure that patches are reversible and that they correctly handle exceptions to avoid game crashes.
+- Use descriptive names for patch methods to clarify their purpose and target, such as `TradePriceImprovementOffsetForPlayer`.
 
 ## Suggestions for Copilot
 
-- **Autogenerate Method Templates:** Use Copilot to create boilerplate code for new methods to maintain consistency, especially in settings handling or new mood effect handlers.
-- **Inline Suggestions:** Leverage Copilot's ability to suggest inline code snippets, especially helpful for writing complex LINQ queries or managing collections.
-- **Comment Generation:** Let Copilot suggest documentation comments based on method names and content to maintain consistency.
+### Improving Code with GitHub Copilot
+- Use Copilot to rapidly generate boilerplate code for new features, especially when expanding existing XML definitions or creating new settings menus.
+- Leverage Copilot's suggestions for refactoring existing code to improve efficiency and readability.
+- Use Copilot to brainstorm and implement utility methods or classes that align with existing coding conventions and patterns.
+  
+### XML Definition and Injection
+- Copilot can assist in writing complex XML injections by suggesting common RimWorld XML patterns and structures.
+- Utilize Copilot to create localization templates more efficiently, ensuring support for multiple languages with minimal manual effort.
 
-By following these guidelines and leveraging GitHub Copilot's capabilities effectively, you can enhance or maintain this mod, ensuring an improved experience for RimWorld players.
+## Conclusion
+
+This guide provides a comprehensive starting point for mod developers working on or extending the "The Price Is Right (Continued)" mod. By adhering to these conventions and utilizing Harmony patches effectively, developers can ensure a seamless and robust mod experience. Leverage tools like GitHub Copilot to accelerate development and maintain high code quality across your project.
+
+## Project Solution Guidelines
+- Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
+- Use these in-solution XML files as the primary files for reference and modification.
+- The `.github/copilot-instructions.md` file is included in the solution under the `.github` solution folder, so it should be read/modified from within the solution instead of using paths outside the solution. Update this file once only, as it and the parent-path solution reference point to the same file in this workspace.
+- When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
+- In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
+- For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+

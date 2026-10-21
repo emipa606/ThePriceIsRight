@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageData>
+  <!-- EN: traveling -->
+  <Traveling.stages.traveling.label>traveling</Traveling.stages.traveling.label>
+  <!-- EN: It's exciting to go on a journey away from the colony. -->
+  <Traveling.stages.traveling.description>It's exciting to go on a journey away from the colony.</Traveling.stages.traveling.description>
+  <!-- EN: traveling well -->
+  <Traveling.stages.traveling_well.label>traveling well</Traveling.stages.traveling_well.label>
+  <!-- EN: It's exciting to go on a journey away from the colony. And we're comfy! -->
+  <Traveling.stages.traveling_well.description>It's exciting to go on a journey away from the colony. And we're comfy!</Traveling.stages.traveling_well.description>
+</LanguageData>
